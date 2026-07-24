@@ -48,6 +48,7 @@ export interface FourDayForecastItem {
   day: string;
   date: string;
   forecast: string;
+  summary: string;
   temperature: {
     low: number;
     high: number;
@@ -81,6 +82,8 @@ export interface RawFourDayForecastItem {
   timestamp: string;
   forecast: {
     text: string;
+    summary?: string;
+    code?: string;
   };
   temperature: {
     low: number;

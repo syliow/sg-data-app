@@ -88,6 +88,7 @@ export async function getFourDayForecast(): Promise<FourDayForecastItem[]> {
     day: f.day,
     date: f.timestamp.split("T")[0],
     forecast: f.forecast.text,
+    summary: f.forecast.summary || f.forecast.text,
     temperature: {
       low: f.temperature.low,
       high: f.temperature.high,
