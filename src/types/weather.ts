@@ -1,5 +1,23 @@
 export type ForecastNavTab = "Today" | "2 Hour" | "4 Day";
 
+export enum Region {
+  NORTH = "north",
+  SOUTH = "south",
+  EAST = "east",
+  WEST = "west",
+  CENTRAL = "central",
+}
+
+export const WEATHER_EMOJIS: Record<string, string> = {
+  thunder: "🌩️",
+  storm: "🌩️",
+  shower: "🌧️",
+  rain: "🌧️",
+  cloud: "☁️",
+  fair: "☀️",
+  sun: "☀️",
+};
+
 export interface TwoHourForecast {
   area: string;
   forecast: string;
@@ -7,13 +25,7 @@ export interface TwoHourForecast {
 
 export interface TwentyFourHourRegionalForecast {
   periodLabel: string;
-  regions: {
-    north: string;
-    south: string;
-    east: string;
-    west: string;
-    central: string;
-  };
+  regions: Record<Region, string>;
 }
 
 export interface TwentyFourHourForecast {
@@ -61,13 +73,7 @@ export interface RawTwentyFourHourPeriod {
   timePeriod: {
     text: string;
   };
-  regions: {
-    north: { text: string };
-    south: { text: string };
-    east: { text: string };
-    west: { text: string };
-    central: { text: string };
-  };
+  regions: Record<Region, { text: string }>;
 }
 
 export interface RawFourDayForecastItem {
