@@ -6,7 +6,7 @@ import {
   RawTwentyFourHourPeriod,
   RawFourDayForecastItem,
 } from "@/types/weather";
-import { handleResponseError } from "@/helpers/error-handler";
+import { handleResponseError } from "@/helpers/errorHandler";
 
 const BASE_URL = process.env.DATA_GOV_BASE_URL;
 
@@ -16,7 +16,9 @@ export async function getTwoHourForecast(): Promise<TwoHourForecast[]> {
     next: { revalidate: 60 },
   });
 
-  handleResponseError(res, "2-hour weather forecast");
+  if (!res.ok) {
+    handleResponseError(res);
+  }
 
   const json = await res.json();
   const forecasts: RawTwoHourForecastItem[] = json.data.items[0].forecasts;
@@ -33,7 +35,9 @@ export async function getTwentyFourHourForecast(): Promise<TwentyFourHourForecas
     next: { revalidate: 300 },
   });
 
-  handleResponseError(res, "24-hour weather forecast");
+  if (!res.ok) {
+    handleResponseError(res);
+  }
 
   const json = await res.json();
   const record = json.data.records[0];
@@ -73,7 +77,9 @@ export async function getFourDayForecast(): Promise<FourDayForecastItem[]> {
     next: { revalidate: 600 },
   });
 
-  handleResponseError(res, "4-day weather forecast");
+  if (!res.ok) {
+    handleResponseError(res);
+  }
 
   const json = await res.json();
   const forecasts: RawFourDayForecastItem[] = json.data.records[0].forecasts;
