@@ -18,3 +18,7 @@ Some thoughts when I was working on this assessment
 
 5. Why no database?
 - Based on what i understand from the assessment requirements, since it is only calling API from data.gov.sg so no database is needed
+
+6. Why 2 column table for 2 hour forecast?
+- There are a total of 47 towns returned from the 2-hour forecast API. If I used a single-column table, the page would become unnecessarily long and force users to scroll all the way down.
+- For this assessment, I wanted to keep things simple and effective. I chose to split the table into 2 side-by-side columns to prevent long vertical scrolling while keeping all 47 towns clean and easy to view.
