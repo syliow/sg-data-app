@@ -1,8 +1,16 @@
-import { getTwentyFourHourForecast } from "@/helpers/weather";
+import { getTwentyFourHourForecast, getTwoHourForecast } from "@/helpers/weather";
 import ForecastsView from "@/components/ForecastsView";
 
 export default async function ForecastsPage() {
-  const twentyFourHour = await getTwentyFourHourForecast();
+  const [twentyFourHourForecast, twoHourForecast] = await Promise.all([
+    getTwentyFourHourForecast(),
+    getTwoHourForecast(),
+  ]);
 
-  return <ForecastsView twentyFourHour={twentyFourHour} />;
+  return (
+    <ForecastsView
+      twentyFourHourForecast={twentyFourHourForecast}
+      twoHourForecast={twoHourForecast}
+    />
+  );
 }
