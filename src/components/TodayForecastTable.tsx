@@ -16,9 +16,9 @@ export default function TodayForecastTable({ twentyFourHour }: TodayForecastTabl
         <table className="w-full text-xs">
           <thead className="bg-gray-50 dark:bg-zinc-800 uppercase font-semibold text-gray-500 border-b border-gray-200 dark:border-zinc-800">
             <tr>
-              <th className="p-3.5">Time Period</th>
+              <th className="p-3.5 text-left">Time Period</th>
               {regions.map((region) => (
-                <th key={region} className="p-3.5 capitalize">
+                <th key={region} className="p-3.5 text-left capitalize">
                   {region}
                 </th>
               ))}
