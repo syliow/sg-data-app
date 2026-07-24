@@ -1,3 +1,5 @@
+export type ForecastNavTab = "Today" | "2 Hour" | "4 Day";
+
 export interface TwoHourForecast {
   area: string;
   forecast: string;
