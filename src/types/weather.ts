@@ -29,8 +29,10 @@ export interface TwentyFourHourRegionalForecast {
 }
 
 export interface TwentyFourHourForecast {
+  date: string;
   updatedAt: string;
   generalForecast: string;
+  validPeriodText: string;
   temperature: {
     low: number;
     high: number;
@@ -40,6 +42,10 @@ export interface TwentyFourHourForecast {
     low: number;
     high: number;
     unit: string;
+  };
+  wind: {
+    direction: string;
+    speedRange: string;
   };
   periods: TwentyFourHourRegionalForecast[];
 }

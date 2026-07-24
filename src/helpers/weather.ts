@@ -54,9 +54,14 @@ export async function getTwentyFourHourForecast(): Promise<TwentyFourHourForecas
     },
   }));
 
+  // Simple string slice for clean time output (e.g., "23:41")
+  const formattedTime = record.updatedTimestamp.split("T")[1]?.slice(0, 5) || record.updatedTimestamp;
+
   return {
-    updatedAt: record.updatedTimestamp,
+    date: record.date,
+    updatedAt: formattedTime,
     generalForecast: general.forecast.text,
+    validPeriodText: general.validPeriod.text,
     temperature: {
       low: general.temperature.low,
       high: general.temperature.high,
@@ -66,6 +71,10 @@ export async function getTwentyFourHourForecast(): Promise<TwentyFourHourForecas
       low: general.relativeHumidity.low,
       high: general.relativeHumidity.high,
       unit: "%",
+    },
+    wind: {
+      direction: general.wind.direction,
+      speedRange: `${general.wind.speed.low} – ${general.wind.speed.high} km/h`,
     },
     periods,
   };
