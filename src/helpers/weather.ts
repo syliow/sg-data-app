@@ -6,16 +6,17 @@ import {
   RawTwentyFourHourPeriod,
   RawFourDayForecastItem,
 } from "@/types/weather";
+import { handleResponseError } from "@/helpers/error-handler";
+
+const BASE_URL = process.env.DATA_GOV_BASE_URL;
 
 // Fetch 2-Hour Weather Forecast
 export async function getTwoHourForecast(): Promise<TwoHourForecast[]> {
-  const res = await fetch("https://api-open.data.gov.sg/v2/real-time/api/two-hr-forecast", {
+  const res = await fetch(`${BASE_URL}/two-hr-forecast`, {
     next: { revalidate: 60 },
   });
 
-  if (!res.ok) {
-    throw new Error(`Failed to fetch 2-hour weather forecast (Status: ${res.status})`);
-  }
+  handleResponseError(res, "2-hour weather forecast");
 
   const json = await res.json();
   const forecasts: RawTwoHourForecastItem[] = json.data.items[0].forecasts;
@@ -28,13 +29,11 @@ export async function getTwoHourForecast(): Promise<TwoHourForecast[]> {
 
 // Fetch 24-Hour Weather Forecast
 export async function getTwentyFourHourForecast(): Promise<TwentyFourHourForecast> {
-  const res = await fetch("https://api-open.data.gov.sg/v2/real-time/api/twenty-four-hr-forecast", {
+  const res = await fetch(`${BASE_URL}/twenty-four-hr-forecast`, {
     next: { revalidate: 300 },
   });
 
-  if (!res.ok) {
-    throw new Error(`Failed to fetch 24-hour weather forecast (Status: ${res.status})`);
-  }
+  handleResponseError(res, "24-hour weather forecast");
 
   const json = await res.json();
   const record = json.data.records[0];
@@ -70,13 +69,11 @@ export async function getTwentyFourHourForecast(): Promise<TwentyFourHourForecas
 
 // Fetch 4-Day Weather Forecast
 export async function getFourDayForecast(): Promise<FourDayForecastItem[]> {
-  const res = await fetch("https://api-open.data.gov.sg/v2/real-time/api/four-day-outlook", {
+  const res = await fetch(`${BASE_URL}/four-day-outlook`, {
     next: { revalidate: 600 },
   });
 
-  if (!res.ok) {
-    throw new Error(`Failed to fetch 4-day weather forecast (Status: ${res.status})`);
-  }
+  handleResponseError(res, "4-day weather forecast");
 
   const json = await res.json();
   const forecasts: RawFourDayForecastItem[] = json.data.records[0].forecasts;
