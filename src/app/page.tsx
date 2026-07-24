@@ -3,11 +3,9 @@ import {
   getTwentyFourHourForecast,
   getFourDayForecast,
 } from "@/helpers/weather";
-import WeatherDashboardView from "@/components/WeatherDashboardView";
+import ForecastsView from "@/components/ForecastsView";
 
-export const revalidate = 60;
-
-export default async function Home() {
+export default async function ForecastsPage() {
   const [twoHour, twentyFourHour, fourDay] = await Promise.all([
     getTwoHourForecast(),
     getTwentyFourHourForecast(),
@@ -15,12 +13,10 @@ export default async function Home() {
   ]);
 
   return (
-    <main className="min-h-screen bg-white dark:bg-zinc-950">
-      <WeatherDashboardView
-        twoHour={twoHour}
-        twentyFourHour={twentyFourHour}
-        fourDay={fourDay}
-      />
-    </main>
+    <ForecastsView
+      twoHour={twoHour}
+      twentyFourHour={twentyFourHour}
+      fourDay={fourDay}
+    />
   );
 }
