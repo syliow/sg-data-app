@@ -1,5 +1,6 @@
 # Weather Forecast App for Singapore (`sg-data-app`)
 A full-stack weather application displaying real-time Singapore weather forecasts from [data.gov.sg](https://data.gov.sg).
+Deployed URL: https://sg-data-app.vercel.app/
 
 Technical Stack:
 - Next.js
@@ -35,8 +36,20 @@ Setup Instructions
 4. Run `npm run dev` to start the development server
 5. Run `npm run test` to run the tests
 
-
 Notes:
 - I have included my thought process and some reasoning in the `NOTES.md` file.
 - I have also included some screenshots and explanation for pull requests
 https://github.com/syliow/sg-data-app/pulls?q=is%3Apr+is%3Aclosed
+
+Screenshots:
+Homepage
+<img width="1896" height="909" alt="image" src="https://github.com/user-attachments/assets/99e53490-8618-4da7-a66c-fb3d44a745d3" />
+
+24 Hour Weather forecast
+<img width="1906" height="880" alt="image" src="https://github.com/user-attachments/assets/4506f62d-25dd-4df3-ad9a-f0f93ee48d69" />
+
+2 Hour Weather Forecast
+<img width="1897" height="1052" alt="image" src="https://github.com/user-attachments/assets/50c3be2f-64b0-494f-8bc1-3094c67ebf76" />
+
+4 Days Weather Forecast
+<img width="1893" height="880" alt="image" src="https://github.com/user-attachments/assets/b50b1068-cff4-486c-96bc-7c32001be6fb" />
