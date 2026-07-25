@@ -26,6 +26,9 @@ Some thoughts when I was working on this assessment
 7. Automated Testing Strategy
 - I listed out the possible user actions and paths to first understand what is required for testing before writing the test files. This helped me identify which components to test and the key scenarios to validate.
 
+Why vitest?
+- For this assessment project scale, vitest is sufficient and easy to setup.
+
 User Actions:
 - User changes page via side navigation bar
 - User views weather summary on dashboard
