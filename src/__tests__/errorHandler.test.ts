@@ -1,5 +1,5 @@
 import { describe, test, expect } from "vitest";
-import { handleResponseError } from "@/helpers/errorHandler";
+import { handleResponseError } from "@/helpers/ErrorHandler";
 
 describe("errorHandler Helper (Unhappy Path API Scenarios)", () => {
   test("throws invalid request error on HTTP 400", () => {

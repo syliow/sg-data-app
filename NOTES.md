@@ -46,3 +46,39 @@ Unhappy Path:
 - Invalid request (400 response)
 - Data not found (404 response)
 - Server error (500 response)
+
+AWS Infrastructure
+
+Why AWS Cloudformation instead of Terraform?
+- I have some experience with AWS in my previous work experience, I have no prior experience for Terraform so I chose AWS Cloudformation for this assessment.
+
+Why I choose AWS ECS Fargate?
+Initially I done a lot of research on different AWS services to try and find the one that fits the current project scale and requirements.
+
+    - AWS EKS: The only experience I have with AWS but does not fit with the current project scale (Overkill)
+
+    - AWS S3: Does not fit current project as the NextJS app is SSR (Server-side rendering) and not SPA (Single Page Application)
+
+    - AWS amplify: The easiest way to deploy a NextJS app on aws but it is not considered as IaC.
+
+    - AWS ECS Fargate: Does not require setting up servers, it only runs the containers on AWS without complicated configuration and setup.
+
+How I leveraged AI in this assessment:
+
+### Coding
+I took ownership of all architectural and technical decisions, including technology selection, folder structure, component design, and API integration.
+
+I evaluated trade-offs at each step (e.g. Next.js over separate React + Express, NEA API over CSV datasets, no database for current project) and used AI as an assist tool to help speed up development while maintaining ownership of the code quality and technical decisions.
+
+### Unit Tests
+I designed the testing strategy by mapping out user interaction flows and handling API failure scenarios (400, 404, 429, 500).
+
+I used AI to assist with writing test and mock data based on the paths. (Refer to User Actions, Happy Path, Unhappy Path sections above)
+
+
+### AWS Infrastructure
+I researched several AWS services and evaluated which best fits the project scale and requirements before making a decision. (See: Why I chose AWS ECS Fargate? above)
+
+I also used AI to bridge gaps in my AWS knowledge against the official AWS documentation. For example, I walked through the CloudFormation template with AI to understand what each section does, and used that understanding to identify and remove unnecessary resources to right-size the template for this project's scope.
+
+

@@ -6,7 +6,7 @@ import {
   RawTwentyFourHourPeriod,
   RawFourDayForecastItem,
 } from "@/types/weather";
-import { handleResponseError } from "@/helpers/errorHandler";
+import { handleResponseError } from "@/helpers/ErrorHandler";
 
 const BASE_URL = process.env.DATA_GOV_BASE_URL;
 

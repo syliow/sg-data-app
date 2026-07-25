@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Weather Forecast App for Singapore (`sg-data-app`)
+A full-stack weather application displaying real-time Singapore weather forecasts from [data.gov.sg](https://data.gov.sg).
 
-## Getting Started
+Technical Stack:
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Vitest
+- Docker
+- AWS CloudFormation
 
-First, run the development server:
+Features
+- Dashboard Page: Daily weather overview
+- Forecasts Page: 24-hour, 2-hour, and 4-day weather forecasts
+- Display weather, temperature range, wind speed and humidity
+- Weather data provided by NEA (National Environment Agency) from data.gov.sg
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Dataset used
+- 2-hour Weather Forecast
+Singapore weather forecast API for the next 2 hours
+https://api-open.data.gov.sg/v2/real-time/api/two-hr-forecast
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- 24-hour Weather Forecast
+Singapore weather forecast API for the next 24 hours
+https://api-open.data.gov.sg/v2/real-time/api/twenty-four-hr-forecast
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- 4-day Weather Forecast
+Singapore weather forecast API for the next 4 days
+https://api-open.data.gov.sg/v2/real-time/api/four-day-outlook
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Setup Instructions
+1. Git clone the project `https://github.com/syliow/sg-data-app.git`
+2. Install dependencies with `npm install`
+3. Create a `.env` file in the root directory and copy the environment variables from `.env.example`
+4. Run `npm run dev` to start the development server
+5. Run `npm run test` to run the tests
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Notes:
+- I have included my thought process and some reasoning in the `NOTES.md` file.
+- I have also included some screenshots and explanation for pull requests
+https://github.com/syliow/sg-data-app/pulls?q=is%3Apr+is%3Aclosed
