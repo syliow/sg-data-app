@@ -1,5 +1,6 @@
 # Weather Forecast App for Singapore (`sg-data-app`)
 A full-stack weather application displaying real-time Singapore weather forecasts from [data.gov.sg](https://data.gov.sg).
+
 Deployed URL: https://sg-data-app.vercel.app/
 
 Technical Stack:
