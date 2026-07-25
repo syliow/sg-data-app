@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Project: Weather Forecast App for Singapore
+Description: This is a weather forecast app that displays weather data for Singapore.
 
-## Getting Started
+Technical Stack:
+- Next.js
+- TypeScript
+- Tailwind CSS
+- Docker
+- AWS CloudFormation
 
-First, run the development server:
+Features
+- Dashboard Page: Daily weather overview
+- Forecasts Page: 24-hour, 2-hour, and 4-day weather forecasts
+- Display weather, temperature range, wind speed and humidity
+- Weather data provided by NEA (National Environment Agency) from data.gov.sg
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Dataset used
+- 2-hour Weather Forecast
+Singapore weather forecast API for the next 2 hours
+https://api-open.data.gov.sg/v2/real-time/api/two-hr-forecast
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- 24-hour Weather Forecast
+Singapore weather forecast API for the next 24 hours
+https://api-open.data.gov.sg/v2/real-time/api/twenty-four-hr-forecast
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 4-day Weather Forecast
+Singapore weather forecast API for the next 4 days
+https://api-open.data.gov.sg/v2/real-time/api/four-day-outlook
