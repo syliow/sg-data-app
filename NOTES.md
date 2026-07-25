@@ -22,3 +22,27 @@ Some thoughts when I was working on this assessment
 6. Why 2 column table for 2 hour forecast?
 - There are a total of 47 towns returned from the 2-hour forecast API. If I used a single-column table, the page would become unnecessarily long and force users to scroll all the way down.
 - For this assessment, I wanted to keep things simple and effective. I chose to split the table into 2 side-by-side columns to prevent long vertical scrolling while keeping all 47 towns clean and easy to view.
+
+7. Automated Testing Strategy
+- I listed out the possible user actions and paths to first understand what is required for testing before writing the test files. This helped me identify which components to test and the key scenarios to validate.
+
+Why vitest?
+- For this assessment project scale, vitest is sufficient and easy to setup.
+
+User Actions:
+- User changes page via side navigation bar
+- User views weather summary on dashboard
+- User views daily forecast tab (24-hour forecast)
+- User views 2-hour forecast tab
+- User views 4-day forecast tab
+- User clicks on a specific day in 4-day forecast tab to view detailed summary
+
+Happy Path:
+- User clicks on dashboard to view daily weather summary
+- User clicks on weather forecasts and switches between sub-tabs
+
+Unhappy Path:
+- API rate limit (429 response)
+- Invalid request (400 response)
+- Data not found (404 response)
+- Server error (500 response)
