@@ -1,0 +1,82 @@
+#Guide: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/working-with-templates.html
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Amazon ECS Fargate infrastructure for sg-data-app.
+
+# Inputs required at deployment time
+Parameters:
+  SubnetIds:
+    Type: List<AWS::EC2::Subnet::Id>
+    Description: Subnets where ECS tasks will be launched
+  ContainerImage:
+    Type: String
+    Default: 'public.ecr.aws/ecs-sample-image/amazon-ecs-sample:latest'
+    Description: Sample container image from docs
+
+# Core AWS resources for container hosting
+Resources:
+
+  # Private Docker image repository on AWS
+  ECRRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: sg-data-app
+
+  # Logical container environment
+  ECSCluster:
+    Type: AWS::ECS::Cluster
+    Properties:
+      ClusterName: sg-data-app-cluster
+
+  # Execution role granting ECS permission to pull from ECR
+  ECSTaskExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+        ManagedPolicyArns:
+            - arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+
+  # Blueprint: Set AWS container CPU (256), RAM (512MB), and port to open (3000)
+  # Why CPU 256 and RAM 512? This is the minimum required for a container to run on Fargate
+  # Why Port 3000? This is the default port for NextJS
+  TaskDefinition:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: sg-data-app-task
+      RequiresCompatibilities:
+        - FARGATE
+      Cpu: "256"
+      Memory: "512"
+      NetworkMode: awsvpc
+      ExecutionRoleArn: !GetAtt ECSTaskExecutionRole.Arn
+      ContainerDefinitions:
+        - Name: sg-data-app-container
+          Image: !Ref ContainerImage
+          PortMappings:
+            - ContainerPort: 3000
+
+  # Keeps 1 copy of the container running 24/7 
+  ECSService:
+    Type: AWS::ECS::Service
+    Properties:
+      ServiceName: sg-data-app-service
+      Cluster: !Ref ECSCluster
+      TaskDefinition: !Ref TaskDefinition
+      LaunchType: FARGATE
+      DesiredCount: 1
+      NetworkConfiguration:
+        AwsvpcConfiguration:
+          AssignPublicIp: ENABLED
+          Subnets: !Ref SubnetIds
+
+# Stack deployment outputs
+Outputs:
+  ECRRepositoryUri:
+    Description: ECR Repository URI for image pushing
+    Value: !GetAtt ECRRepository.RepositoryUri
