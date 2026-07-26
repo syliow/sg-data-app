@@ -5,6 +5,7 @@ import {
   RawTwoHourForecastItem,
   RawTwentyFourHourPeriod,
   RawFourDayForecastItem,
+  PLACEHOLDER_FOUR_DAY_FORECAST,
 } from "@/types/weather";
 import { handleResponseError } from "@/helpers/ErrorHandler";
 
@@ -85,7 +86,7 @@ export async function getTwentyFourHourForecast(): Promise<TwentyFourHourForecas
       periods,
     };
   } catch {
-    // Return fallback data 
+    // Return fallback data
     return {
       date: "",
       updatedAt: "",
@@ -108,10 +109,15 @@ export async function getFourDayForecast(): Promise<FourDayForecastItem[]> {
 
     if (!res.ok) {
       handleResponseError(res);
-      return [];
+      return PLACEHOLDER_FOUR_DAY_FORECAST;
     }
 
     const json = await res.json();
+
+    if (!json?.data?.records?.[0]?.forecasts) {
+      return PLACEHOLDER_FOUR_DAY_FORECAST;
+    }
+
     const forecasts: RawFourDayForecastItem[] = json.data.records[0].forecasts;
 
     return forecasts.map((f: RawFourDayForecastItem) => ({
@@ -135,6 +141,6 @@ export async function getFourDayForecast(): Promise<FourDayForecastItem[]> {
       },
     }));
   } catch {
-    return [];
+    return PLACEHOLDER_FOUR_DAY_FORECAST;
   }
 }
