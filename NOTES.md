@@ -1,33 +1,36 @@
 Some thoughts when I was working on this assessment
 
-1. NextJS vs React + ExpressJS + NodeJS
-- I choose nextjs because nextjs allows me to create fullstack solution without needing to handle the complexity of connecting frontend with backend
+- For this assessment, I focused on building the simplest working solution due to the time constraints. If I were to scale this for production, I would approach the architecture and decisions in a different way.
 
-2. Why did i choose tailwindcss?
-- I am more familiar with tailwindcss since I have been using it in my previous work experiences
+1. Next.js vs React + Express.js + Node.js
+- I chose Next.js because it allows me to create a full-stack solution without needing to handle the complexity of connecting a frontend with a separate backend server.
+- For this project's scale, having a separate backend server is unnecessary and overcomplicated.
+
+2. Why did I choose Tailwind CSS?
+- I am more familiar with Tailwind CSS since I have been using it in my previous work experiences.
 
 3. Why did I choose weather data from NEA (National Environment Agency)?
-- data.gov.sg has different categories of data to choose from, but most of them are CSV and NEA is one of the dataset that provides API query option. 
-- I intentionally avoided CSV dataset options as I focused on the simplest working solution for this take home assessment without the complexity of  parsing CSV data.
+- data.gov.sg has different categories of data to choose from, but most of them are CSV and NEA is one of the datasets that provides an API query option.
+- I intentionally avoided CSV dataset options as I focused on the simplest working solution for this take-home assessment without the complexity of parsing CSV data.
 
 4. Some scenarios I have considered for the API calls:
     - 400: Invalid Request
     - 404: Data not found
     - 429: Rate limited
-    - I have created a error handler to also handle possible scenarios when calling the API
+    - I created an error handler to handle these scenarios when calling the API.
 
 5. Why no database?
-- Based on what i understand from the assessment requirements, since it is only calling API from data.gov.sg so no database is needed
+- Based on what I understand from the assessment requirements, since it is only calling the API from data.gov.sg, no database is needed.
 
-6. Why 2 column table for 2 hour forecast?
+6. Why a 2-column table for the 2-hour forecast?
 - There are a total of 47 towns returned from the 2-hour forecast API. If I used a single-column table, the page would become unnecessarily long and force users to scroll all the way down.
 - For this assessment, I wanted to keep things simple and effective. I chose to split the table into 2 side-by-side columns to prevent long vertical scrolling while keeping all 47 towns clean and easy to view.
 
 7. Automated Testing Strategy
-- I listed out the possible user actions and paths to first understand what is required for testing before writing the test files. This helped me identify which components to test and the key scenarios to validate.
+- I listed out the possible user actions and paths first to understand what is required for testing before writing the test files. This helped me identify which components to test and the key scenarios to validate.
 
-Why vitest?
-- For this assessment project scale, vitest is sufficient and easy to setup.
+Why Vitest?
+- For this assessment's project scale, Vitest is sufficient and easy to set up.
 
 User Actions:
 - User changes page via side navigation bar
@@ -79,6 +82,4 @@ I used AI to assist with writing test and mock data based on the paths. (Refer t
 ### AWS Infrastructure
 I researched several AWS services and evaluated which best fits the project scale and requirements before making a decision. (See: Why I chose AWS ECS Fargate? above)
 
-I also used AI to bridge gaps in my AWS knowledge against the official AWS documentation. For example, I walked through the CloudFormation template with AI to understand what each section does, and used that understanding to identify and remove unnecessary resources to right-size the template for this project's scope.
-
-
+I also used AI to bridge gaps in my AWS knowledge against the official AWS documentation. For example, I walked through the CloudFormation template with AI to understand what each section does, and used that understanding to identify and remove unnecessary context to determine the template that fits this project.
